@@ -178,7 +178,7 @@
         let paused = false;
         let currentPiece = null;
         let nextPiece = null;
-        let dropInterval = 100;
+        let dropInterval = 800;
         let lastDrop = 0;
 
         function createBoard() {
@@ -353,7 +353,7 @@
                 score += points[cleared] * level;
                 lines += cleared;
                 level = Math.floor(lines / 10) + 1;
-                dropInterval = 10;
+                dropInterval = Math.max(100, 800 - (level - 1) * 75);
                 updateDisplay();
             }
         }
@@ -444,7 +444,7 @@
             score = 0;
             lines = 0;
             level = 1;
-            dropInterval = 100;
+            dropInterval = 800;
             gameOver = false;
             paused = false;
             currentPiece = randomPiece();
